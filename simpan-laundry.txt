@@ -1,7 +1,8 @@
 === LAPORAN DATA LAUNDRY ===
-Jumlah data: 4
-Nama  : Gibran | Berat: 15 kg | Harga: Rp. 19000000 per kg
-Nama  : Wowok | Berat: 19 kg | Harga: Rp. 100000000 per kg
-Nama  : Titot | Berat: 7 kg | Harga: Rp. 5000 per kg
-Nama  : Febi | Berat: 2 kg | Harga: Rp. 5000 per kg
-Total Harga Laundry: Rp. -2109922296
+Jumlah data: 5
+Nama  : Adra | Berat: 4 kg | Harga: Rp. 5000 per kg
+Nama  : Febi | Berat: 5 kg | Harga: Rp. 4000 per kg
+Nama  : Nana | Berat: 7 kg | Harga: Rp. 5000 per kg
+Nama  : gab | Berat: 2 kg | Harga: Rp. 200 per kg
+Nama  : Gabriel | Berat: 2 kg | Harga: Rp. 200 per kg
+Total Harga Laundry: Rp. 75800

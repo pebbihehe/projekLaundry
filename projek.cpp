@@ -43,6 +43,20 @@ void simpanFile(datapelanggan data[], int n) {
     file.close();
 }
 
+void tampilSimpanan(){
+    ifstream file("simpan-laundry.txt");
+    if (!file){
+        cout << "[Err] belum ada data!" << endl;
+        return; 
+    }
+    string line;
+    while (getline(file, line)){
+        cout << line << endl;
+    }
+    file.close();
+}
+
+
 void menu(){
     cout << "=== PROGRAM LAUNDRY ===" << endl;
     cout << "1. Input Data Laundry" << endl;
@@ -51,7 +65,7 @@ void menu(){
     cout << "4. Urutkan Data Laundry" << endl;
     cout << "5. Hitung Total Harga Laundry" << endl;
     cout << "6. Hapus Semua Data Laundry" << endl;
-    cout << "7. Buat Laporan & keluar" << endl;
+    cout << "7. Buat Laporan " << endl;
     cout << "8. Exit" << endl;  
     cout << "======================" << endl;
     cout << "Pilih menu: ";
@@ -303,6 +317,8 @@ void simpanData(){
     }
 	filesimpan <<"Total Harga Laundry: Rp. " << hitungTotalHarga() << endl;
 	filesimpan.close();
+
+    
 	
 	cout << "Data berhasil disimpan!" << endl;
 
@@ -345,9 +361,12 @@ do {
         case 6:
 			hapusDataLaundry();
 			break;
-        case 7:
+        case 7:{
+            system("cls");
+            tampilSimpanan(); // menampilkan isi file laporan setelah menyimpan data
             simpanData();
             break;
+        }
         case 8:
             cout << "Terima kasih telah menggunakan program laundry! Keluar program..." << endl;
             break;

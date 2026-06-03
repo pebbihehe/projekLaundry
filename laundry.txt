@@ -1,3 +1,5 @@
 Adra|4|5000
 Febi|5|4000
 Nana|7|5000
+gab|2|200
+Gabriel|2|200
