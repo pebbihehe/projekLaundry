@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
+#include <cctype>
 using namespace std;
 
 struct datapelanggan {
@@ -51,6 +52,7 @@ void menu(){
     cout << "5. Hitung Total Harga Laundry" << endl;
     cout << "6. Hapus Semua Data Laundry" << endl;
     cout << "7. Buat Laporan & keluar" << endl;
+    cout << "8. Exit" << endl;  
     cout << "======================" << endl;
     cout << "Pilih menu: ";
 }
@@ -61,31 +63,51 @@ void dataLaundry(){
 	
     cout << "=== INPUT DATA LAUNDRY ===" << endl;
     cout << "Jumlah data : ";
-    cin >> jumlahData;
-    cin.ignore();
+    while(!(cin >> jumlahData)){
+        cout << "Input harus berupa angka!" << endl;
+        cout << "[Masukkan ulang] Jumlah Data: ";
+
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
+
+    cin.ignore(); // membersihkan buffer setelah membaca jumlah data
     cout << endl;
 
     datapelanggan data[200]; // array untuk menyimpan data pelanggan, maksimal 200 data
     int nlama=bacaFile(data, 200); // membaca data lama dari file, jika ada
-    for (int i = 0; i < jumlahData; i++)
+    for (int i = nlama; i < nlama + jumlahData; i++)
     {
-        cout << "\nData ke-" << i + 1 << endl;
+        cout << "\nData ke-" << (i - nlama + 1) << endl;
         
         cout << "Nama Pelanggan     : ";
-        getline(cin, data[i].nama);
+        getline(cin >> ws, data[i].nama);
 
         cout << "Berat Laundry (kg) : ";
-        cin >> data[i].berat;
-        cin.ignore();
+        while(!(cin >> data[i].berat)){
+
+            cout << "Input harus berupa angka!" << endl;
+            cout << "[Masukkan ulang] Berat Laundry (kg) : ";
+
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
 
         cout << "Harga (per kg)     : ";
-        cin >> data[i].harga; 
-        cin.ignore();
+        while(!(cin >> data[i].harga)){
+
+            cout << "Input harus berupa angka!" << endl;
+            cout << "[Masukkan ulang] Harga (per kg) : ";
+
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
     }
+
 	int total =nlama+jumlahData; // total data setelah penambahan
     simpanFile(data, total); // menyimpan data baru ke file
     
-    system("pause");
+    system("pause"); // menunggu user untuk menekan tombol sebelum kembali ke menu
     system("cls"); // membersihkan layar setelah input data
 }
 
@@ -121,7 +143,17 @@ void tampilDataLaundry(){
 	if (no == 1){
 		cout << "[Err] Data masih kosong!" << endl;
 	}
-	
+
+   // system("pause"); // menunggu user untuk menekan tombol sebelum kembali ke menu
+   // system("cls"); // membersihkan layar setelah menampilkan data
+}
+
+string toLower(string text){
+    for (size_t i = 0; i < text.length(); i++){
+        text[i] = tolower(text[i]);
+    }
+
+    return text;
 }
 
 // Fungsi untuk mencari data laundry berdasarkan nama pelanggan
@@ -150,7 +182,7 @@ void cariDataLaundry(){
     
     // proses searching berdasarkan nama pelanggan
     for (int i = 0; i < n; i++){
-        if (dataCari[i].nama == namaCari){
+        if (toLower(dataCari[i].nama) == toLower(namaCari)){
 			cout << "\nData ditemukan!" << endl;
             cout << "Nama: " << dataCari[i].nama << endl;
             cout << "Berat: " << dataCari[i].berat << " kg" << endl;
@@ -168,6 +200,8 @@ void cariDataLaundry(){
 }
 
 void urutDataLaundry(){
+    system("cls");
+
     datapelanggan data[200];
     int n = bacaFile(data, 200); // membaca data dari file ke array
     if (n == 0){
@@ -200,6 +234,7 @@ void urutDataLaundry(){
         cout<< "Nama Pelanggan    : " << data[i].nama << endl;
         cout<< "Berat (kg)        : " << data[i].berat << endl;
         cout<< "Harga (per kg)    : " << data[i].harga << endl;
+        cout << "-----------------------------" << endl;
     }
 	
 	cout << "Data berhasil diurutkan!" << endl;
@@ -223,13 +258,16 @@ int hitungTotalHarga(){
     
     return totalHarga;
     
-    
 }
+
 void hapusDataLaundry(){
     ofstream file("laundry.txt", ios::trunc); // membuka file dengan mode trunc untuk menghapus semua isi
     file.close();
     
     cout << "Semua data laundry berhasil dihapus!" << endl;
+
+    system("pause"); // menunggu user untuk menekan tombol sebelum kembali ke menu
+    system("cls"); // membersihkan layar setelah menghapus data
 }
 
 void simpanData(){
@@ -251,12 +289,13 @@ void simpanData(){
                    << " | Harga: Rp. " << data[i].harga << " per kg" << endl;
     }
 	filesimpan <<"Total Harga Laundry: Rp. " << hitungTotalHarga() << endl;
-	filesimpan  .close();
+	filesimpan.close();
 	
 	cout << "Data berhasil disimpan!" << endl;
+
+    system("pause"); // menunggu user untuk menekan tombol sebelum kembali ke menu
+    system("cls"); // membersihkan layar setelah menyimpan data 
 }
-
-
 
 int main() {
 int pilihan;
@@ -267,34 +306,37 @@ do {
         case 1:
             dataLaundry();
             break;
-
-        case 2:{
+        case 2:
             tampilDataLaundry();
             system("pause"); // menunggu user untuk menekan tombol sebelum kembali ke menu
             system("cls"); // membersihkan layar setelah menampilkan data
             break;
-                }
         case 3:
             cariDataLaundry();
             break;
         case 4:
             urutDataLaundry();
+            system("pause"); // menunggu user untuk menekan tombol sebelum kembali ke menu
+            system("cls"); // members
             break;
-
         case 5:{
             tampilDataLaundry(); // menampilkan data sebelum menghitung total harga
             int total = hitungTotalHarga();
-            cout << "Total Harga Laundry: " << total << endl;
+
+            cout << "===============================================" << endl;
+            cout << "Total Pendapatan Laundry (berih): Rp. " << total << endl;
             system("pause"); // menunggu user untuk menekan tombol sebelum kembali ke menu
             system("cls"); // membersihkan layar setelah menampilkan total harga    
             break;
         }
-
         case 6:
 			hapusDataLaundry();
 			break;
         case 7:
             simpanData();
+            break;
+        case 8:
+            cout << "Terima kasih telah menggunakan program laundry! Keluar program..." << endl;
             break;
 
         default:
@@ -303,7 +345,8 @@ do {
             system("cls"); // membersihkan layar setelah setiap pilihan
     }
 }
-while(pilihan != 7);
+
+while(pilihan != 8); // program akan terus berjalan sampai user memilih opsi 8 untuk keluar
 return 0;
 
 }
