@@ -250,7 +250,7 @@ void simpanData(){
                    << " | Berat: " << data[i].berat << " kg"
                    << " | Harga: Rp. " << data[i].harga << " per kg" << endl;
     }
-	cout <<"Total Harga Laundry: Rp. " << hitungTotalHarga() << endl;
+	filesimpan <<"Total Harga Laundry: Rp. " << hitungTotalHarga() << endl;
 	filesimpan  .close();
 	
 	cout << "Data berhasil disimpan!" << endl;
