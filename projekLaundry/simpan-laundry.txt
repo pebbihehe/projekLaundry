@@ -1,9 +1,5 @@
-=== Laporan Data Laundry ===
-Total Harga: Rp. 1510162308
-=== Laporan Data Laundry ===
-gabri|2 kg|200 per kg
-Total Harga: Rp. 1510162708
-=== Laporan Data Laundry ===
-gab|3 kg|200 per kg
-man|3 kg|200 per kg
-Total Harga: Rp. 1600
+=== LAPORAN DATA LAUNDRY ===
+Jumlah data: 3
+Nama  : r | Berat: 2 kg | Harga: Rp. 20 per kg
+Nama  : f | Berat: 3 kg | Harga: Rp. 20 per kg
+Nama  : g | Berat: 4 kg | Harga: Rp. 20 per kg
