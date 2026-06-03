@@ -213,9 +213,9 @@ void urutDataLaundry(){
 
 
 	// loop pertama untuk menentukan jumlah putaran sorting
-	for(int i=0; i<jumlahData-1; i++){
+	for(int i=0; i<n-1; i++){
 		//loop kedua untuk membandingkan data yg bersebelahan
-		for(int j=0; j<jumlahData-i-1; j++){
+		for(int j=0; j<n-i-1; j++){
 			// jika nama di kiri lebih besar dari nama di kanan, maka data ditukar agar urut A-Z
 			if(data[j].nama > data[j+1].nama){
 				datapelanggan temp = data[j];
@@ -261,11 +261,24 @@ int hitungTotalHarga(){
 }
 
 void hapusDataLaundry(){
-    ofstream file("laundry.txt", ios::trunc); // membuka file dengan mode trunc untuk menghapus semua isi
-    file.close();
-    
-    cout << "Semua data laundry berhasil dihapus!" << endl;
 
+    char yakin;
+
+    cout << "WARNING: Menghapus semua data laundry akan menghilangkan seluruh informasi pelanggan yang telah disimpan!" << endl;
+    cout << "Apakah Anda yakin ingin menghapus semua data laundry? (y/n): ";
+    cin >> yakin;
+
+    if (yakin == 'y' || yakin == 'Y') {
+        ofstream file("laundry.txt", ios::trunc); // membuka file dengan mode trunc untuk menghapus semua isi
+        file.close();
+    
+        cout << "Semua data laundry berhasil dihapus!" << endl;
+
+    } else {
+        cout << "Penghapusan data dibatalkan. Kembali ke menu..." << endl;
+
+    }
+    
     system("pause"); // menunggu user untuk menekan tombol sebelum kembali ke menu
     system("cls"); // membersihkan layar setelah menghapus data
 }
